@@ -1,0 +1,62 @@
+# Brisbane Vice Wiki — production stack
+# The VPS pulls pre-built images from GHCR; it never builds locally.
+
+services:
+  # ── MediaWiki ────────────────────────────────────────────────────
+  mediawiki:
+    image: ghcr.io/tom-bass/brisbanevicewiki:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    volumes:
+      - ./config/LocalSettings.php:/var/www/html/LocalSettings.php:ro
+      - wiki-images:/var/www/html/images
+    env_file: .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"       # ~14 days at typical wiki traffic
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ── MariaDB 11.4 LTS ────────────────────────────────────────────
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    volumes:
+      - wiki-db:/var/lib/mysql
+      - ./config/mariadb/my.cnf:/etc/mysql/conf.d/wiki.cnf:ro
+    environment:
+      MYSQL_DATABASE: mediawiki
+      MYSQL_USER: ${MW_DB_USER:-mediawiki}
+      MYSQL_PASSWORD: ${MW_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MW_DB_ROOT_PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ── Cloudflare Tunnel (outbound only, no inbound ports) ─────────
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      TUNNEL_TOKEN: ${CF_TUNNEL_TOKEN}
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  wiki-images:
+  wiki-db:

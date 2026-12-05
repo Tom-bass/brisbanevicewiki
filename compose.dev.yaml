@@ -1,0 +1,31 @@
+# Brisbane Vice Wiki — local development overrides
+# Usage: docker compose -f compose.yaml -f compose.dev.yaml up -d
+#
+# - Builds the image locally instead of pulling from GHCR
+# - No Cloudflare tunnel; wiki served on http://localhost:8080
+# - Local login enabled (no OIDC needed)
+# - Debug mode on
+
+services:
+  mediawiki:
+    # Build locally instead of pulling from GHCR
+    build:
+      context: ./docker/mediawiki
+      dockerfile: Dockerfile
+    image: brisbanevice-wiki:dev
+    ports:
+      - "8088:80"
+    environment:
+      # MW_SERVER comes from .env — set it there to match your access IP
+      WIKI_ALLOW_LOCAL_LOGIN: "true"
+      MW_DEBUG: "true"
+      MW_ROBOT_POLICY: "noindex,nofollow"
+
+  # No cloudflared in dev
+  cloudflared:
+    profiles:
+      - never
+
+volumes:
+  wiki-images:
+  wiki-db:
