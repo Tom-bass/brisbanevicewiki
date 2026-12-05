@@ -1,0 +1,89 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false   # let the running deploy finish
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: tom-bass/brisbanevicewiki
+
+jobs:
+  # ── 1. Lint ──────────────────────────────────────────────────────
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate compose files
+        run: docker compose -f compose.yaml config --quiet
+
+      - name: PHP syntax check on LocalSettings.php
+        run: |
+          docker run --rm -v "$PWD/config:/config" php:8.3-cli \
+            php -l /config/LocalSettings.php
+
+      - name: Shell lint
+        run: |
+          sudo apt-get install -y shellcheck
+          shellcheck scripts/*.sh
+
+  # ── 2. Build & push image to GHCR ───────────────────────────────
+  build:
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_tag: ${{ steps.meta.outputs.tags }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,prefix=
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./docker/mediawiki
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  # ── 3. Deploy to VPS ────────────────────────────────────────────
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Set up known_hosts (pinned host key — not blindly trusted)
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy via SSH
+        run: |
+          echo "${{ secrets.VPS_SSH_KEY }}" > /tmp/deploy_key
+          chmod 600 /tmp/deploy_key
+          ssh -i /tmp/deploy_key -o StrictHostKeyChecking=yes \
+            deploy@${{ secrets.VPS_HOST }} \
+            "cd ~/wiki && git pull --ff-only origin main && ./scripts/deploy.sh ${{ github.sha }}"
+          rm -f /tmp/deploy_key
