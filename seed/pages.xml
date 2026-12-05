@@ -1,0 +1,576 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.11/ http://www.mediawiki.org/xml/export-0.11.xsd"
+           version="0.11" xml:lang="en">
+
+  <!-- ════════════════════════════════════════════════════════════
+       MAIN PAGE
+       ════════════════════════════════════════════════════════════ -->
+  <page>
+    <title>Main Page</title>
+    <ns>0</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">__NOTOC__
+&lt;div style="text-align:center; margin-bottom:1em;"&gt;
+= Welcome to the Brisbane Vice Wiki =
+''The unofficial record of glory, loot drama, and questionable decisions.''
+&lt;/div&gt;
+
+== Featured Memory ==
+{{Quote|I need that trinket more than you need air.|Unknown Hunter, Molten Core, circa 2006}}
+''Have a great story? [[Help:Contributing|Start a page]] and share it!''
+
+== Explore ==
+{| class="wikitable" style="width:100%;"
+|-
+| '''[[Category:Members|👤 Members]]''' || '''[[Category:Raids|⚔️ Raids]]''' || '''[[Category:Loot Drama|💎 Loot Drama]]'''
+|-
+| '''[[Category:Memorable Events|🎉 Events]]''' || '''[[Category:Quotes|💬 Quotes]]''' || '''[[Category:Guild History|📜 Guild History]]'''
+|-
+| '''[[Category:Lore|📖 Lore]]''' || '''[[Help:Contributing|✏️ How to Contribute]]''' ||
+|}
+
+== Recent Changes ==
+{{Special:RecentChanges/5}}
+
+----
+''Brisbane Vice is a World of Warcraft guild. This wiki is a fan project and is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a registered trademark of Blizzard Entertainment, Inc.''</text>
+    </revision>
+  </page>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CATEGORIES
+       ════════════════════════════════════════════════════════════ -->
+  <page>
+    <title>Category:Members</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">Guild members past and present. Use {{tl|Infobox character}} on each member's page.</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Category:Raids</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">Raid nights, progression milestones, and kill stories.</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Category:Loot Drama</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">Because someone always needs on the healer trinket. Document the drama so it lives forever.</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Category:Memorable Events</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">Guild events, celebrations, wipes, and moments that became legendary.</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Category:Lore</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">In-guild lore, running jokes, and traditions.</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Category:Quotes</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">Memorable things people said (or claim they didn't say). Use {{tl|Quote}} to add them.</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Category:Guild History</title>
+    <ns>14</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">Timeline of the guild: founding, server transfers, expansions, and milestones.</text>
+    </revision>
+  </page>
+
+  <!-- ════════════════════════════════════════════════════════════
+       TEMPLATES
+       ════════════════════════════════════════════════════════════ -->
+
+  <!-- Infobox character -->
+  <page>
+    <title>Template:Infobox character</title>
+    <ns>10</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">&lt;templatestyles src="Infobox character/styles.css" /&gt;
+&lt;div class="infobox-character"&gt;
+{{#if:{{{image|}}}|[[File:{{{image}}}|250px|center]]|}}
+{| class="wikitable" style="width:100%;"
+! colspan="2" style="text-align:center; font-size:1.2em;" | '''{{{name|{{PAGENAME}}}}}'''
+|-
+{{#if:{{{class|}}}|
+! Class
+{{!}} {{{class}}}
+{{!}}-
+|}}
+{{#if:{{{race|}}}|
+! Race
+{{!}} {{{race}}}
+{{!}}-
+|}}
+{{#if:{{{role|}}}|
+! Role
+{{!}} {{{role}}}
+{{!}}-
+|}}
+{{#if:{{{joined|}}}|
+! Joined
+{{!}} {{{joined}}}
+{{!}}-
+|}}
+{{#if:{{{notable|}}}|
+! Notable for
+{{!}} {{{notable}}}
+{{!}}-
+|}}
+|}
+&lt;/div&gt;&lt;noinclude&gt;
+== Usage ==
+&lt;pre&gt;
+{{Infobox character
+| name     = Character Name
+| image    = Example.jpg
+| class    = Warrior
+| race     = Orc
+| role     = Tank
+| joined   = 2019
+| notable  = Once tanked Ragnaros in greens
+}}
+&lt;/pre&gt;
+[[Category:Templates]]
+&lt;/noinclude&gt;</text>
+    </revision>
+  </page>
+
+  <!-- Infobox character styles -->
+  <page>
+    <title>Template:Infobox character/styles.css</title>
+    <ns>10</ns>
+    <revision>
+      <model>sanitized-css</model>
+      <text bytes="0" xml:space="preserve">.infobox-character {
+    float: right;
+    clear: right;
+    width: 280px;
+    margin: 0 0 1em 1em;
+    border: 1px solid var(--border-color-base, #a2a9b1);
+    border-radius: 4px;
+    padding: 0.5em;
+    background: var(--background-color-neutral-subtle, #f8f9fa);
+}
+.infobox-character .wikitable {
+    margin: 0.5em 0 0;
+    border: none;
+}
+</text>
+    </revision>
+  </page>
+
+  <!-- Infobox event -->
+  <page>
+    <title>Template:Infobox event</title>
+    <ns>10</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">&lt;templatestyles src="Infobox character/styles.css" /&gt;
+&lt;div class="infobox-character"&gt;
+{{#if:{{{image|}}}|[[File:{{{image}}}|250px|center]]|}}
+{| class="wikitable" style="width:100%;"
+! colspan="2" style="text-align:center; font-size:1.2em;" | '''{{{name|{{PAGENAME}}}}}'''
+|-
+{{#if:{{{date|}}}|
+! Date
+{{!}} {{{date}}}
+{{!}}-
+|}}
+{{#if:{{{zone|}}}|
+! Raid / Zone
+{{!}} {{{zone}}}
+{{!}}-
+|}}
+{{#if:{{{people|}}}|
+! People involved
+{{!}} {{{people}}}
+{{!}}-
+|}}
+{{#if:{{{outcome|}}}|
+! Outcome
+{{!}} {{{outcome}}}
+{{!}}-
+|}}
+|}
+&lt;/div&gt;&lt;noinclude&gt;
+== Usage ==
+&lt;pre&gt;
+{{Infobox event
+| name    = The Great Loot Incident
+| image   = Example.jpg
+| date    = 15 March 2020
+| zone    = Blackwing Lair
+| people  = Fizzy Milk, Stabsworth, Healbot
+| outcome = Tears were shed. DKP was deducted.
+}}
+&lt;/pre&gt;
+[[Category:Templates]]
+&lt;/noinclude&gt;</text>
+    </revision>
+  </page>
+
+  <!-- Quote template -->
+  <page>
+    <title>Template:Quote</title>
+    <ns>10</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">&lt;blockquote style="border-left:3px solid var(--border-color-base, #a2a9b1); padding:0.5em 1em; margin:1em 0; font-style:italic; background:var(--background-color-neutral-subtle, #f8f9fa); border-radius:4px;"&gt;
+"{{{1|Quote text here.}}}"
+{{#if:{{{2|}}}|&lt;br /&gt;&amp;mdash; {{{2}}}|}}
+{{#if:{{{3|}}}|, ''{{{3}}}''|}}
+&lt;/blockquote&gt;&lt;noinclude&gt;
+== Usage ==
+ &lt;nowiki&gt;{{Quote|Something memorable|Character Name|Molten Core, 2006}}&lt;/nowiki&gt;
+
+Produces:
+{{Quote|Something memorable|Character Name|Molten Core, 2006}}
+[[Category:Templates]]
+&lt;/noinclude&gt;</text>
+    </revision>
+  </page>
+
+  <!-- Stub template -->
+  <page>
+    <title>Template:Stub</title>
+    <ns>10</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">&lt;div style="border:1px dashed var(--border-color-base, #a2a9b1); padding:0.5em 1em; margin:1em 0; border-radius:4px; text-align:center; background:var(--background-color-neutral-subtle, #f8f9fa);"&gt;
+'''This page is a stub.''' It has less lore than a level 1 alt. Help out by [{{fullurl:{{FULLPAGENAME}}|action=edit}} expanding it].
+&lt;/div&gt;&lt;noinclude&gt;
+== Usage ==
+Add &lt;code&gt;&lt;nowiki&gt;{{Stub}}&lt;/nowiki&gt;&lt;/code&gt; to the bottom of any page that needs more content.
+[[Category:Templates]]
+&lt;/noinclude&gt;</text>
+    </revision>
+  </page>
+
+  <!-- Citation needed (comedy) -->
+  <page>
+    <title>Template:Citation needed</title>
+    <ns>10</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">&lt;sup style="color: #b32424; font-weight:bold; cursor:help;" title="This claim is dubious at best."&gt;[citation needed]&lt;/sup&gt;&lt;noinclude&gt;
+== Usage ==
+Add &lt;code&gt;&lt;nowiki&gt;{{Citation needed}}&lt;/nowiki&gt;&lt;/code&gt; after any claim that is ''extremely'' suspicious.
+
+Example: ''I totally had aggro the whole time{{Citation needed}} and everyone else was just standing in fire.''
+[[Category:Templates]]
+&lt;/noinclude&gt;</text>
+    </revision>
+  </page>
+
+  <!-- ════════════════════════════════════════════════════════════
+       EXAMPLE PAGES (Tom can delete these)
+       ════════════════════════════════════════════════════════════ -->
+
+  <!-- Example member -->
+  <page>
+    <title>Stabsworth</title>
+    <ns>0</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">{{Infobox character
+| name     = Stabsworth
+| class    = Rogue
+| race     = Undead
+| role     = Melee DPS
+| joined   = 2019
+| notable  = The Great Molten Core Ninja Incident
+}}
+
+'''Stabsworth''' is a founding member of Brisbane Vice, known for questionable loot decisions and an uncanny ability to die to mechanics that were explained three times.
+
+== History ==
+Stabsworth joined Brisbane Vice during the Battle for Azeroth expansion after being kicked from another guild for "creative interpretation of loot rules."{{Citation needed}}
+
+== Notable Moments ==
+* Accidentally ninja-looted [[The Great Loot Incident|Bindings of the Windseeker]] (see the full story)
+* Once soloed a trash pack in Naxxramas while the rest of the raid was AFK
+* Holds the guild record for most deaths to Heigan's dance (17 in one night)
+
+{{Quote|I didn't mean to click Need. My mouse slipped. Twice.|Stabsworth|Molten Core, 2020}}
+
+{{Stub}}
+
+[[Category:Members]]
+
+''This is an example page. Feel free to edit or delete it.''</text>
+    </revision>
+  </page>
+
+  <!-- Example loot drama -->
+  <page>
+    <title>The Great Loot Incident</title>
+    <ns>0</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">{{Infobox event
+| name    = The Great Loot Incident
+| date    = 15 March 2020
+| zone    = Molten Core
+| people  = [[Stabsworth]], Fizzy Milk, half the guild
+| outcome = New loot rules were written. Tears were shed.
+}}
+
+'''The Great Loot Incident''' is widely considered the defining moment of Brisbane Vice's loot council era. It resulted in a three-hour Discord argument, two /gquits (both reversed), and the creation of the guild's current loot rules.
+
+== What Happened ==
+During a Molten Core Classic run, the left half of the [[wikipedia:Bindings of the Windseeker|Bindings of the Windseeker]] dropped from Baron Geddon. The loot council had not yet decided the recipient when [[Stabsworth]] accidentally{{Citation needed}} clicked Need.
+
+{{Quote|My mouse slipped.|Stabsworth}}
+{{Quote|Your mouse slipped on a Bind on Pickup epic?|Fizzy Milk}}
+{{Quote|It was a really big slip.|Stabsworth}}
+
+== Aftermath ==
+* Loot rules were rewritten the following week
+* Stabsworth was given the bindings after a guild vote (12-11)
+* The incident is still referenced any time loot drops
+
+== YouTube ==
+If someone ever uploads the Discord recording, embed it here:
+&lt;!-- {{#ev:youtube|VIDEO_ID_HERE|description=The Discord argument}} --&gt;
+
+[[Category:Loot Drama]]
+[[Category:Memorable Events]]
+
+''This is an example page. Feel free to edit or delete it.''</text>
+    </revision>
+  </page>
+
+  <!-- Example event -->
+  <page>
+    <title>The Heigan Wipe Night</title>
+    <ns>0</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">{{Infobox event
+| name    = The Heigan Wipe Night
+| date    = 2020
+| zone    = Naxxramas
+| people  = Everyone
+| outcome = 23 wipes. The dance was not learned.
+}}
+
+'''The Heigan Wipe Night''' refers to a legendary raid night where Brisbane Vice attempted to clear the Plague Quarter of Naxxramas and wiped 23 times on Heigan the Unclean.
+
+== The Dance ==
+Heigan's "Safety Dance" mechanic requires players to move between safe zones as the floor erupts in waves of plague. It is widely considered a simple mechanic. Brisbane Vice disagrees.
+
+{{Quote|Left! No, your other left!|Raid Leader}}
+
+== Notable Deaths ==
+* [[Stabsworth]] died 17 times, a guild record that still stands
+* The main tank disconnected during attempt #14 and came back to find the raid still wiping
+* At least three people claimed "lag" as their cause of death despite being on voice chat
+
+== Legacy ==
+"Heigan night" is now guild shorthand for any raid where nothing goes right.
+
+{{Stub}}
+
+[[Category:Raids]]
+[[Category:Memorable Events]]
+
+''This is an example page. Feel free to edit or delete it.''</text>
+    </revision>
+  </page>
+
+  <!-- ════════════════════════════════════════════════════════════
+       HELP PAGE
+       ════════════════════════════════════════════════════════════ -->
+  <page>
+    <title>Help:Contributing</title>
+    <ns>12</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">= Contributing to the Brisbane Vice Wiki =
+
+Welcome! This guide covers everything you need to get started.
+
+== Logging In ==
+# You'll receive an email from Cloudflare with a one-time code.
+# Click the link or enter the code on the login page.
+# You'll be logged in with your character name (set up by an admin beforehand).
+
+If you haven't been invited yet, ask an admin to add your email.
+
+== Creating a Page ==
+# Click '''Create a page''' in the sidebar, or search for the page name and click the red link.
+# Choose '''Visual Editor''' (the default rich editor) or '''Source editing''' if you prefer wikitext.
+# Write your content, add categories, and hit '''Save'''.
+
+== Adding Categories ==
+At the bottom of your page (in source mode), add:
+ &lt;nowiki&gt;[[Category:Members]]&lt;/nowiki&gt;
+
+Available categories: '''Members''', '''Raids''', '''Loot Drama''', '''Memorable Events''', '''Lore''', '''Quotes''', '''Guild History'''.
+
+== Using Infoboxes ==
+=== Character Infobox ===
+ &lt;nowiki&gt;{{Infobox character
+ | name     = Your Character
+ | image    = YourScreenshot.jpg
+ | class    = Mage
+ | race     = Human
+ | role     = Ranged DPS
+ | joined   = 2021
+ | notable  = Something cool
+ }}&lt;/nowiki&gt;
+
+=== Event Infobox ===
+ &lt;nowiki&gt;{{Infobox event
+ | name    = Event Name
+ | date    = 1 January 2024
+ | zone    = Raid or Zone
+ | people  = [[Character1]], [[Character2]]
+ | outcome = What happened
+ }}&lt;/nowiki&gt;
+
+== Adding Quotes ==
+ &lt;nowiki&gt;{{Quote|What they said|Who said it|When and where}}&lt;/nowiki&gt;
+
+== Uploading an Image ==
+# Click '''Upload file''' in the sidebar (or go to Special:Upload).
+# Choose your file (PNG, JPG, GIF, or WebP — max 10 MB).
+# Give it a descriptive name.
+# To use it on a page: &lt;code&gt;&lt;nowiki&gt;[[File:YourImage.jpg|thumb|Caption here]]&lt;/nowiki&gt;&lt;/code&gt;
+
+== Embedding a YouTube Video ==
+ &lt;nowiki&gt;{{#ev:youtube|VIDEO_ID|description=What the video shows}}&lt;/nowiki&gt;
+
+The video won't load until the reader clicks on it (for privacy).
+
+== Tips ==
+* Use '''character names''', not real names.
+* Don't post personal details (addresses, workplaces, real photos without consent).
+* Keep it fun! This is about guild memories.
+* Mark unfinished pages with &lt;code&gt;&lt;nowiki&gt;{{Stub}}&lt;/nowiki&gt;&lt;/code&gt;.
+* Mark dubious claims with &lt;code&gt;&lt;nowiki&gt;{{Citation needed}}&lt;/nowiki&gt;&lt;/code&gt;.
+
+[[Category:Help]]</text>
+    </revision>
+  </page>
+
+  <!-- ════════════════════════════════════════════════════════════
+       POLICY PAGES (footer links)
+       ════════════════════════════════════════════════════════════ -->
+  <page>
+    <title>Brisbane Vice:Privacy policy</title>
+    <ns>4</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">= Privacy Policy =
+
+''Last updated: December 2026. This is a plain-English summary — not legal boilerplate.''
+
+== What we store ==
+* '''Contributor accounts''': your chosen username (a character name) and the email address you use to log in.
+* '''Edit history''': every edit is logged with your username and a timestamp. IP addresses are not recorded in public history.
+* '''Uploaded files''': images you upload to the wiki.
+
+== What we don't store ==
+* We do '''not''' run any analytics or tracking.
+* We do '''not''' load any third-party fonts, scripts, or CDN resources.
+* We do '''not''' display your email address anywhere on the wiki.
+
+== Cloudflare ==
+Traffic to this wiki passes through [https://www.cloudflare.com/ Cloudflare], which provides DNS, HTTPS, and the login code system. Cloudflare may process data according to their own [https://www.cloudflare.com/privacypolicy/ privacy policy].
+
+== Login ==
+We use Cloudflare Access with a one-time email code. We do not store passwords for wiki accounts.
+
+== Removal ==
+If you'd like your account or contributions removed, contact an admin. We'll do our best to accommodate your request.
+
+[[Category:Policy]]</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Brisbane Vice:About</title>
+    <ns>4</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">= About Brisbane Vice Wiki =
+
+This is an unofficial fan wiki for '''Brisbane Vice''', a World of Warcraft guild. It records guild lore, memorable raids, loot drama, quotes, and the stories that make the guild what it is.
+
+== Disclaimer ==
+This site is a fan project created by guild members. It is '''not affiliated with or endorsed by Blizzard Entertainment'''.
+
+World of Warcraft, Warcraft, and related names and images are registered trademarks of [https://www.blizzard.com/ Blizzard Entertainment, Inc.] All game-related content is used under fair use for commentary and community purposes.
+
+== Content Licence ==
+Unless otherwise noted, content on this wiki is licensed under [https://creativecommons.org/licenses/by-nc-sa/4.0/ Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)].
+
+[[Category:Policy]]</text>
+    </revision>
+  </page>
+
+  <page>
+    <title>Brisbane Vice:Community guidelines</title>
+    <ns>4</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">= Community Guidelines =
+
+This wiki is a place for guild memories and good-natured fun. Please follow these guidelines:
+
+== Be respectful ==
+* Refer to people by their '''character names''', not real names.
+* Do '''not''' post personal details: real names, addresses, workplaces, phone numbers, or photos of real people without their explicit consent.
+* Keep the tone fun and good-natured. Light teasing about in-game events is fine; mean-spirited content is not.
+
+== Content about you ==
+'''Anyone can ask to have content about them removed.''' If something on the wiki makes you uncomfortable, tell an admin and we'll take it down — no questions asked.
+
+== Editing etiquette ==
+* Don't delete or substantially rewrite someone else's story without talking to them first.
+* Use the {{tl|Citation needed}} template for humour, not for picking fights.
+* If in doubt, ask in guild chat or Discord before editing.
+
+== Enforcement ==
+Admins can edit, remove, or revert content that violates these guidelines. Repeated violations may result in account restrictions.
+
+[[Category:Policy]]</text>
+    </revision>
+  </page>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SIDEBAR NAVIGATION (MediaWiki:Sidebar)
+       ════════════════════════════════════════════════════════════ -->
+  <page>
+    <title>MediaWiki:Sidebar</title>
+    <ns>8</ns>
+    <revision>
+      <text bytes="0" xml:space="preserve">* navigation
+** mainpage|mainpage-description
+** Category:Members|Members
+** Category:Raids|Raids
+** Category:Loot Drama|Loot Drama
+** Category:Memorable Events|Events
+** Category:Quotes|Quotes
+** Category:Guild History|History
+** Category:Lore|Lore
+* SEARCH
+* TOOLBOX
+* help
+** Help:Contributing|How to Contribute
+** Brisbane Vice:Community guidelines|Guidelines</text>
+    </revision>
+  </page>
+
+</mediawiki>
