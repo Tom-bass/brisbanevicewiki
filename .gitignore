@@ -1,0 +1,23 @@
+# Environment files (secrets live here)
+.env
+.env.local
+.env.production
+
+# Docker volumes and data
+data/
+volumes/
+
+# Backups (stored on VPS outside repo)
+backups/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Prompt file (local only)
+prompt.md
